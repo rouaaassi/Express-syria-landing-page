@@ -1,9 +1,8 @@
 import React, { FC } from 'react';
 import { Box, Button } from '@mui/material';
-import { Link } from 'react-router-dom';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import DropdownMenu from './dropDownMenu';
-import PATH from '../../../routes/route';
+// import PATH from '../../../routes/route';
 
 interface MenuItemsProps {
   pages: string[];
@@ -15,9 +14,9 @@ const dropdownItems: { [key: string]: string[] } = {
   'Contact Us': ['Our Team', 'Directed'],
 };
 
-const directLinks: { [key: string]: string } = {
-  'Customer App': PATH.dasboardstaff,
-};
+// const directLinks: { [key: string]: string } = {
+//   'Customer App': PATH.dasboardstaff,
+// };
 
 const MenuItems: FC<MenuItemsProps> = ({ pages, scrolled = false }) => {
   const handleScrollToSection = (id: string) => {
@@ -67,7 +66,7 @@ const MenuItems: FC<MenuItemsProps> = ({ pages, scrolled = false }) => {
               sx={{
                 color: scrolled ? '#0118D8' : '#333',
                 fontWeight: 'bold',
-                fontSize: '0.8rem',
+                fontSize: '1rem',
                 textTransform: 'none',
                 transition: 'color 0.3s ease',
                 whiteSpace: 'nowrap',
@@ -83,7 +82,7 @@ const MenuItems: FC<MenuItemsProps> = ({ pages, scrolled = false }) => {
               sx={{
                 color: scrolled ? '#0118D8' : '#333',
                 fontWeight: 'bold',
-                fontSize: '0.8rem',
+                fontSize: '1rem',
                 textTransform: 'none',
                 transition: 'color 0.3s ease',
                 whiteSpace: 'nowrap',
@@ -93,19 +92,18 @@ const MenuItems: FC<MenuItemsProps> = ({ pages, scrolled = false }) => {
             >
               {page}
             </Button>
-          ) : directLinks[page] ? (
+          ) : page==='Customer App' ? (
             <Button
-              component={Link}
-              to={directLinks[page]}
+            onClick={() => handleScrollToSection('download-app')}
               sx={{
                 color: scrolled ? '#0118D8' : '#fff',
                 fontWeight: 'bold',
-                fontSize: '0.8rem',
+                fontSize: '1rem',
                 textTransform: 'none',
                 transition: 'color 0.3s ease',
                 whiteSpace: 'nowrap',
                 minWidth: 'auto',
-                px: 1
+                px: 3
               }}
             >
               {page}
@@ -116,12 +114,12 @@ const MenuItems: FC<MenuItemsProps> = ({ pages, scrolled = false }) => {
               sx={{
                 color: scrolled ? '#0118D8' : '#fff',
                 fontWeight: 'bold',
-                fontSize: '0.8rem',
+                fontSize: '1rem',
                 textTransform: 'none',
                 transition: 'color 0.3s ease',
                 whiteSpace: 'nowrap',
                 minWidth: 'auto',
-                px: 1
+                px: 3
               }}
             >
               {page}

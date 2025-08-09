@@ -3,8 +3,10 @@ import {
   Box, Container, Toolbar, IconButton, Drawer,
   List, ListItemButton, ListItemIcon, ListItemText, Collapse,
   Typography,
+  Button,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
+import FileUploadIcon from '@mui/icons-material/FileUpload';
 import HomeIcon from '@mui/icons-material/Home';
 import InfoIcon from '@mui/icons-material/Info';
 import BuildIcon from '@mui/icons-material/Build';
@@ -15,10 +17,9 @@ import PhoneIcon from '@mui/icons-material/Phone';
 
 import Logo from './logo';
 import MenuItems from './menuItems';
-import SignInModal from '../logIn/SignInModal';
-import SignupModal from '../singUp/signupModal';
 
 const NavBar: FC = () => {
+  const [hover, setHover]= useState(false);
   const [openMenu, setOpenMenu] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -83,8 +84,29 @@ const NavBar: FC = () => {
             justifyContent: 'flex-end', 
             gap: 2 
           }}>
-            <SignInModal scrolled={scrolled} />
-            <SignupModal scrolled={scrolled} />
+            <Button
+            component="a"
+            onMouseEnter={() => setHover(true)}
+            onMouseLeave={() => setHover(false)}
+             sx={{
+                                    width: { xs: "150px", md: "150px" },
+                                    height: { xs: "40px", md: "40px" },
+                                    textTransform: "none",
+                                    color: "#fff",
+                                    bgcolor: "#0118D8",
+                                    borderRadius: "50px",
+                                    fontSize: { xs: "12px", md: "12px" },
+                                    fontWeight: "bold",
+                                    transition: "all 0.3s ease",
+                                    boxShadow: "0 4px 15px rgba(1, 24, 216, 0.3)",
+                                    "&:hover": {
+                                        bgcolor: "#0035cc",
+                                        transform: "scale(1.05)",
+                                        boxShadow: "0 6px 20px rgba(1, 24, 216, 0.4)",
+                                    },
+                                }}
+                                startIcon={hover? <DownloadIcon/> : <FileUploadIcon/>}
+                                >Download App</Button>
           </Box>
 
           <Box sx={{ 
@@ -129,7 +151,7 @@ const NavBar: FC = () => {
             Menu
           </Typography>
         </Box>
-
+           
         <List sx={{ width: '100%', pt: 2 }}>
           <Box sx={{ 
             display: { xs: 'flex', lg: 'none' }, 
@@ -138,8 +160,6 @@ const NavBar: FC = () => {
             px: 2,
             mb: 2
           }}>
-            <SignInModal scrolled={scrolled} />
-            <SignupModal scrolled={scrolled} />
           </Box>
 
           <ListItemButton 
@@ -165,6 +185,7 @@ const NavBar: FC = () => {
               transition: 'all 0.3s ease-in-out',
             }}
           >
+            
             <ListItemIcon sx={{ minWidth: 40 }}>
               <HomeIcon />
             </ListItemIcon>

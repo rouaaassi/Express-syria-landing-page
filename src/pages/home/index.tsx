@@ -9,6 +9,13 @@ import Footer from "../../components/footer/footer";
 import Service from "../service-center";
 import ServiceSection from './ServicesSection'
 import OurVision from "./vision";
+import StatsBar from "../../components/tab";
+import { BsFillPersonCheckFill } from 'react-icons/bs';
+import { FaShippingFast } from 'react-icons/fa';
+import { BsBuildingFill } from 'react-icons/bs';
+import { FaRegComments } from 'react-icons/fa';
+import { BiSupport } from 'react-icons/bi';
+import { BsTelephone } from 'react-icons/bs';
 
 export default function Home() {
     const handleScrollToSection =(id:string)=>{
@@ -142,7 +149,34 @@ export default function Home() {
                                 >
                                     Our Services
                                 </Button>
-                            </Box>
+                 <Button
+  variant="outlined"
+  startIcon={<BsTelephone />}
+  sx={{
+    textTransform: 'none',
+    borderRadius: '36px',
+    px: '48px',
+    bgcolor: 'none',
+    borderColor: '#AAA',
+    color: '#C0C0C0', 
+    '& svg': {
+      color: '#C0C0C0',
+      transition: 'color 0.3s ease',
+    },
+    '&:hover': {
+      bgcolor: 'linear-gradient(180deg, white 0%, #0118D8 100%)',
+      borderColor: '#0118D8',
+      color: '#0118D8',
+      boxShadow: '0px 0px 12px #0118D8',
+      '& svg': {
+        color: '#0118D8',
+      },
+    },
+  }}
+>
+  Contact
+</Button>
+                </Box>
                         </Box>
 
                         {/* Right Content - Empty for now but can be used for additional content */}
@@ -150,11 +184,27 @@ export default function Home() {
                             display: { xs: "none", lg: "block" },
                             width: "40%"
                         }} />
+                        
                     </Box>
                 </Container>
             </Box>
+      <div>
 
-            <div id="about-section">
+      <StatsBar
+        items={[
+          { value: 97, label: "number of users", icon: < BsFillPersonCheckFill/> },
+          { value: 90, label: "our shipment in this year", icon: <FaShippingFast /> },
+          { value: 15, label: "service center in syria", icon: <BsBuildingFill /> },
+           { value: 67, label: "recently ratings comment", icon: <FaRegComments /> },
+          { value: 49, label: "support in week", icon: <BiSupport /> },
+
+        ]}
+        durationMs={2000}
+        circleColor="#0118D8"
+      />
+
+    </div>
+             <div id="about-section">
                 <AboutSection />
             </div>
             <div>

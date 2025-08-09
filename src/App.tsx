@@ -13,7 +13,7 @@ const App: FC = () => {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <LoadingProvider>
-        <AppRoutes setDarkMode={setDarkMode} darkMode={darkMode} />
+        <AppRoutes/>
       </LoadingProvider>
     </ThemeProvider>
   );
