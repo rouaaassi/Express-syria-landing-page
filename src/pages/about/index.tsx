@@ -1,4 +1,4 @@
-import { Box, Button, Typography, Container } from "@mui/material";
+import { Box, Button, Typography, Container, Link } from "@mui/material";
 import React from "react";
 import { features } from "../../constants/about_features";
 
@@ -51,6 +51,7 @@ export default function AboutSection() {
                             }}
                         >
                             <Button
+                               href="/more"
                                 sx={{
                                     width: { xs: "200px", md: "200px" },
                                     height: { xs: "60px", md: "60px" },
@@ -74,7 +75,6 @@ export default function AboutSection() {
                             >
                                 About us
                             </Button>
-
                             <Typography
                                 sx={{
                                     color: "#1E1927",
