@@ -39,9 +39,7 @@ export default function AboutProject() {
           display: "flex",
         }}
       >
-        {/* العمود اليسار */}
-        <Grid item xs={12} md={6} sx={{ pl: 8, pr: 1,py:6, width:"70%" }}>
-          {/* سهم الرجوع + اللوغو */}
+        <Grid sx={{ pl: 8, pr: 1,py:6, width:"70%" }}>
           <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
             <IconButton onClick={() => navigate("/")} sx={{ mr: 1 }}>
               <ArrowBackIosNewIcon sx={{ color: "#aaa", fontSize: "1rem" }} />
@@ -84,11 +82,7 @@ export default function AboutProject() {
           </Typography>
         </Grid>
 
-        {/* العمود اليمين: صورة + بطاقات */}
         <Grid
-          item
-          xs={12}
-          md={6}
           sx={{
             position: "relative",
             display: "flex",

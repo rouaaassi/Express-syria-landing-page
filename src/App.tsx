@@ -6,7 +6,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { getTheme } from './theme/theme';
 
 const App: FC = () => {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode] = useState(false);
   const theme = useMemo(() => getTheme(darkMode), [darkMode]);
 
   return (

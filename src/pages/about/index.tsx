@@ -1,4 +1,4 @@
-import { Box, Button, Typography, Container, Link } from "@mui/material";
+import { Box, Button, Typography, Container } from "@mui/material";
 import React from "react";
 import { features } from "../../constants/about_features";
 
