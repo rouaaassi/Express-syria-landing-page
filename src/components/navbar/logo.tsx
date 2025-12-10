@@ -1,22 +1,10 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import { Link } from 'react-router-dom';
 import PATH from '../../../routes/route';
-
-
 type LogoProps = {
   isNavbar?: boolean;
 };
-
-const getRandomColor = () => {
-  const colors = ['#0118D8'];
-  return colors[Math.floor(Math.random() * colors.length)];
-};
-type colorProps = {
-  color?: string;
-};
-
 const Logo = ({ isNavbar=true}:LogoProps) => {
 
   return (
